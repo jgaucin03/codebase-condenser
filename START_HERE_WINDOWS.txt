@@ -1,0 +1,156 @@
+================================================================================
+WINDOWS POWERSHELL SETUP - START HERE
+================================================================================
+
+Hey! You asked how to use this script globally from any directory.
+Here's exactly what to do:
+
+================================================================================
+STEP 1: RUN THE AUTOMATED SETUP (30 seconds)
+================================================================================
+
+In PowerShell, in THIS directory, run:
+
+    .\setup-powershell.ps1
+
+If you get an execution policy error, run this first:
+
+    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+Then run the setup script again.
+
+The script will:
+  - Check Python is installed ✓
+  - Add a function to your PowerShell profile
+  - Create helpful aliases
+  - Test everything works
+
+================================================================================
+STEP 2: THAT'S IT!
+================================================================================
+
+Now you can use it from ANY directory:
+
+Example workflow:
+    
+    # Go to any project
+    cd C:\MyProjects\WebApp
+    
+    # Preview it
+    condensecode . --preview
+    
+    # Generate codebase.md in C:\MyProjects\WebApp
+    condensecode . -o codebase.md
+
+Or analyze a different project from anywhere:
+
+    # You're in C:\Documents
+    cd C:\Documents
+    
+    # Analyze a project elsewhere, output goes to C:\Documents
+    condensecode C:\MyProjects\WebApp -o webapp_analysis.md
+    
+    # Result: webapp_analysis.md is created in C:\Documents
+
+================================================================================
+KEY POINT ABOUT OUTPUT LOCATION
+================================================================================
+
+The OUTPUT file (.md) is ALWAYS created in YOUR CURRENT DIRECTORY
+unless you specify an absolute path.
+
+    condensecode <where-to-scan> -o <output-filename>
+                 ^^^^^^^^^^^^^^^     ^^^^^^^^^^^^^^^^^^
+                 Can be anywhere     Created in current dir
+                                    (or use absolute path)
+
+Examples:
+    
+    # You are here: C:\Reports
+    # Scan: C:\Projects\App1
+    # Output: C:\Reports\app1.md
+    condensecode C:\Projects\App1 -o app1.md
+    
+    # Same scan, but output to specific location
+    condensecode C:\Projects\App1 -o C:\Analysis\app1.md
+
+================================================================================
+AVAILABLE COMMANDS AFTER SETUP
+================================================================================
+
+Main command:
+    condensecode <directory> [options]
+
+Short alias:
+    condense <directory> [options]
+
+Quick preview:
+    cpreview <directory>
+
+Show defaults:
+    cdefaults
+
+Help:
+    condensecode --help
+
+================================================================================
+COMMON USAGE PATTERNS
+================================================================================
+
+# 1. Preview before generating
+cd C:\MyProject
+condensecode . --preview
+condensecode . -o codebase.md
+
+# 2. Analyze multiple projects, outputs in one place
+cd C:\Analysis
+condensecode C:\Projects\App1 -o app1.md
+condensecode C:\Projects\App2 -o app2.md
+condensecode C:\Projects\App3 -o app3.md
+
+# 3. Exclude stuff you don't need
+condensecode . --exclude-dir tests --exclude-dir node_modules -o clean.md
+
+# 4. Include only specific file types
+condensecode . --include-ext .py --include-ext .js -o code_only.md
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+"condensecode is not recognized"
+    → Run: . $PROFILE
+    → Or restart PowerShell
+
+"Can't find output file"
+    → Check where you are: Get-Location
+    → Output is created in CURRENT directory
+    → Use absolute path: -o C:\Specific\Location\file.md
+
+"Python not found"
+    → Install Python from python.org
+    → Make sure "Add to PATH" was checked during install
+
+================================================================================
+MORE HELP
+================================================================================
+
+Detailed guides:
+    QUICKSTART_WINDOWS.md  - Complete Windows setup guide
+    WINDOWS_SETUP.md       - Advanced Windows options
+    README.md              - Full documentation
+    INDEX.md               - Navigate all docs
+
+================================================================================
+READY? RUN THIS NOW:
+================================================================================
+
+    .\setup-powershell.ps1
+
+Then test with:
+
+    condensecode --help
+    condensecode . --preview
+
+Happy coding! 🚀
+
