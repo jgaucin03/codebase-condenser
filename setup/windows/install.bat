@@ -1,1 +1,6 @@
-﻿
+﻿@echo off
+echo Checking Python...
+python --version >nul 2>&1 || (echo Python not found && exit /b 1)
+echo Testing script...
+python "%~dp0..\..\src\codebase_condenser.py" --show-defaults >nul 2>&1 || (echo Test failed && exit /b 1)
+echo SUCCESS
